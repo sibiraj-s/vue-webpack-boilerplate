@@ -19,6 +19,13 @@ const rules = [
       filename: 'images/[name][ext][query]',
     },
   },
+  {
+    test: /\.ico$/i,
+    type: 'asset/resource',
+    generator: {
+      filename: '[name][ext][query]',
+    },
+  },
 ];
 
 export default rules;

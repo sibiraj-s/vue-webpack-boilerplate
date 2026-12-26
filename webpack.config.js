@@ -10,10 +10,13 @@ const isProduction = process.env.NODE_ENV === 'production';
 
 const config = {
   bail: isProduction,
-  entry: path.resolve(srcDir, 'index.js'),
+  entry: {
+    index: path.resolve(srcDir, 'index.html'),
+  },
   output: {
     clean: true,
     filename: isProduction ? 'js/[name].[contenthash].js' : 'js/[name].js',
+    htmlFilename: '[name].html',
     path: outDir,
     publicPath: 'auto',
   },
@@ -21,6 +24,9 @@ const config = {
     rules,
   },
   plugins,
+  experiments: {
+    html: true,
+  },
   optimization,
   devServer,
 };
